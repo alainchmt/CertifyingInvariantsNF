@@ -6,6 +6,7 @@ package «IdealArithmetic» where
   leanOptions := #[
     ⟨`pp.unicode.fun, true⟩ -- pretty-prints `fun a ↦ b`
   ]
+  allowNonModules := true
   -- add any additional package configuration options here
 
 require mathlib from git
