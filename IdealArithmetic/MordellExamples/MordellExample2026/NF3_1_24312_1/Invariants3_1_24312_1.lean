@@ -26,20 +26,17 @@ noncomputable section
 instance hirr : Fact $ (Irreducible (map (algebraMap ℤ ℚ) T)) where
   out :=  (Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map (T_monic)).1 T_irreducible
 
--- Forgetful inheritance, with the helpers REDUCIBLE so that instance search (which
--- works at reducible transparency) can see that `Field.toSemiring = CommRing.toSemiring`.
-@[reducible] noncomputable def K_commRing : CommRing K := inferInstance
-@[reducible] noncomputable def K_field_aux : Field K := by unfold K; exact AdjoinRoot.instField
-
-noncomputable instance K_field : Field K := { K_commRing, K_field_aux with }
+instance K_field : Field K := by
+  unfold K
+  exact AdjoinRoot.instField
 
 instance K_numberField : NumberField K := by
   unfold K
   exact AdjoinRoot.instNumberFieldRat
 
---instance : Module ℚ K := Algebra.toModule
---instance : @Algebra ℤ K CommRing.toCommSemiring CommRing.toCommSemiring.toSemiring := Ring.toIntAlgebra K
---instance : @CharZero K CommRing.toCommSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddMonoidWithOne := charZero_of_expChar_one' K
+instance : Module ℚ K := Algebra.toModule
+instance : @Algebra ℤ K CommRing.toCommSemiring CommRing.toCommSemiring.toSemiring := Ring.toIntAlgebra K
+instance : @CharZero K CommRing.toCommSemiring.toNonAssocSemiring.toAddCommMonoidWithOne.toAddMonoidWithOne := charZero_of_expChar_one' K
 
 lemma K_finrank : Module.finrank ℚ K = 3 := by
   unfold K
@@ -53,7 +50,7 @@ theorem O_integral_closure : O = integralClosure ℤ K := by
   intro p hp
   by_cases hc : p ∈ [3]
   · fin_cases hc
-    exact @pMaximal_of_MaximalOrderCertificateLists K 3 _ HasUniqueDiv.to_noZeroSMulDivisors_int _ O Om hm _ _ M3
+    exact @pMaximal_of_MaximalOrderCertificateWLists K 3 _ HasUniqueDiv.to_noZeroSMulDivisors_int _ O Om hm _ _ M3
   · haveI : Fact $ Nat.Prime p := fact_iff.2 hp
     refine piMaximal_of_root_in_order_of_satisfiesDedekindCriterion_int Adj T_monic hm ?_ hroot_mem
      (satisfiesDedekindAlmostAllLists_of_certificate T _ T_ofList [3] D p hp hc)

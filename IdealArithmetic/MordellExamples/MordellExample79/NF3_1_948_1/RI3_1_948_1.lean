@@ -147,7 +147,7 @@ noncomputable def D : CertificateDedekindAlmostAllLists T l [3] where
   exact satisfiesDedekindCriterion_of_certificate_lists T l 2 T_ofList CD2
   exact satisfiesDedekindCriterion_of_certificate_lists T l 79 T_ofList CD79
 
-noncomputable def M3 : MaximalOrderCertificateLists 3 O Om hm where
+noncomputable def M3 : MaximalOrderCertificateWLists 3 O Om hm where
  m := 1
  n := 2
  t := 1
@@ -174,16 +174,15 @@ noncomputable def M3 : MaximalOrderCertificateLists 3 O Om hm where
  hindw := by decide
  hvFrobKer := by decide +kernel
  hwFrobComp := by decide +kernel 
- g := ![![1, 0, 0],![4, 2, 4],![0, 0, 2]]
- a := ![![![1]],![![15]],![![6]]]
- c := ![![![0, 0]],![![11, -48]],![![6, -26]]]
- d := ![![![0],![0]],![![3],![-99]],![![0],![-54]]]
- e := ![![![1, 0],![0, 1]],![![3, 4],![-111, 484]],![![0, 2],![-60, 260]]]
- ab_ind := ![(Sum.inl 0, Sum.inl 0),(Sum.inl 0, Sum.inr 0),(Sum.inl 0, Sum.inr 1)]
- hindab := by decide
- hmul1 := by decide
- hmul2 := by decide
-            
+ g := ![![1, 0, 1],![4, 2, 2],![0, 0, 1]]
+ w1 := ![1]
+ w2 := ![0, 2]
+ a := ![![-50],![-81],![-51]]
+ c := ![![-57, 249],![-97, 426],![-57, 247]]
+ hmulw := by decide 
+ ac_indw := ![Sum.inl 0, Sum.inr 0, Sum.inr 1]
+ hacindw := by decide 
+
 
 open BigOperators Classical Matrix Polynomial
 

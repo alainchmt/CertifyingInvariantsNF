@@ -730,7 +730,7 @@ def CertificatePMaximalityF(T, C, denom, p, Table):
         set_random_seed(12345)
 
         for i in range(100):
-            W = random_vector(ZZ, d, floor(d/2))
+            W = random_vector(ZZ, d, p if (d <= 3 or i >= 50) else floor(d/2))
             LII = matrix([(MatrixEndoMul(i) * W).list() for i in range(d)]).transpose()
             if not LII.is_singular():
                 flagW = 1
